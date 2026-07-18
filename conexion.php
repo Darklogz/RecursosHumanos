@@ -1,4 +1,7 @@
 <?php
 $host = 'localhost';
-$db   = 'sistema_roles';
+$db   = "rrhh_db";
 $user = 'root';
+$pass = "";
+
+try {}
