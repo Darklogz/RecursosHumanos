@@ -1,6 +1,6 @@
 <?php
 $host = 'localhost';
-$db   = "rrhh_db";
+$db   = "sistema_roles";
 $user = 'root';
 $pass = "";
 
