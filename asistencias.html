@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de Asistencias - RRHH</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>Sistemas de Roles</h2>
+        <nav class="nav-links">
+            <a href="index.html">Inicios</a>
+            <a href="empleados.html">Empleados</a>
+            <a href="asistencias.html" class="active">Asistencias</a>
+            <a href="nominas_vacaciones.html">Nominas y Vacaciones</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Control de Asistencias Diarias</h1>
+        <p class="subtitle">Registro de Entradas y Salidas</p>
+
+        <div class="grid-modulos">
+            <section class="card">
+                <h3>Checador Manual</h3>
+                <form>
+                    <div class="form-group">
+                        <label>Empleado a Registrar</label>
+                        <select required>
+                            <option value="1">Olga Gutierrez (ID: 1)</option>
+                            <option value="2">Leonardo Mondragon (ID: 2)</option>
+                            <option value="3">Pedro Cardona (ID: 3)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha del Registro</label>
+                        <input type="date" value="2026-07-18" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora REgistrada</label>
+                        <input type="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estado Inicial</label>
+                        <select>
+                            <option value="Presente">Presente</option>
+                            <option value="Retardo">Retardo</option>
+                            <option value="Falta">Falta</option>
+                            <option value="Justificado">Justificado</option>
+                        </select>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button type="submit" class="btn btn-success">Registrar Entrada</button>
+                        <button type="button" class="btn btn-danger">Registrar Salida</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="card">
+                <h3>Politicas de Horarios</h3>
+                <p style="color: #475569; font-size: 0.95rem; line-height: 1.6;">
+                    <li><strong>Entrada regular :</strong> 9:00 AM</li>
+                    <li><strong>Tolerancia :</strong> 10 minutos (9:10 AM)</li>
+                    <li><strong>Retardo :</strong> De 9:11 AM a 9:30 AM</li>
+                    <li><strong>Falta :</strong> Despues de las 9:31 AM</li>
+                </p>
+            </section>
+        </div>
+
+        <section class="table-section">
+            <h2>Log de Registros Recientes</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Asistencia ID</th>
+                            <th>Empleados</th>
+                            <th>Fecha</th>
+                            <th>Hora Entrada</th>
+                            <th>Hora Salida</th>
+                            <th>Estados Obtenidos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Olga Gutierrez</td>
+                            <td>2026-07-15</td>
+                            <td>08:55:00</td>
+                            <td>18:00:00</td>
+                            <td><span class="badge badge-presente">Presente</span></td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Leonardo Mondragon</td>
+                            <td>2026-07-15</td>
+                            <td>09:15:00</td>
+                            <td>18:02:00</td>
+                            <td><span class="badge badge-retardo">Retardo</span></td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Pedro Cardona</td>
+                            <td>2026-07-15</td>
+                            <td>08:45:00</td>
+                            <td>14:30:00</td>
+                            <td><span class="badge badge-justificado">Justificado</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
