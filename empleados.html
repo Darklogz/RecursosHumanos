@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de empleados - RRHH</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <h2>Sitema de Roles - RRHH</h2>
+        <nav class="nav-links">
+            <a href="index.html">Inicio</a>
+            <a href="empleados.html" class="active">Empleados</a>
+            <a href="asistencias.html">Asistencias</a>
+            <a href="nominas_vacaciones.html">Nominas y vacaciones</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Modulo de Personal</h1>
+        <p class="subtitle">Contrataciones y Registros de Personal</p>
+
+        <div class="grid-modulos">
+
+            <section class="card">
+                <h3>Registrar Nuevo Empleado</h3>
+                <form>
+                    <div class="form-group">
+                        <label>Nombre(s)</label>
+                        <input type="text" placeholder="Olga" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Apellido(s)</label>
+                        <input type="text" placeholder="Gutierrez" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo Electronico</label>
+                        <input type="email" placeholder="olga.gutierrez@empresa.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Telefono de Contacto</label>
+                        <input type="tel" placeholder="449-80932">
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha de Contratacion</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Estatus Inicial</label>
+                        <select>
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Licencia">Licencia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        
+                    </div>
+
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
