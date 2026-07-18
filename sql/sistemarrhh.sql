@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 18-07-2026 a las 02:07:15
+-- Tiempo de generación: 18-07-2026 a las 02:16:02
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -36,6 +36,15 @@ CREATE TABLE `asistencia` (
   `estado` enum('Presente','Retardo','Falta','Justificado') DEFAULT 'Presente'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `asistencia`
+--
+
+INSERT INTO `asistencia` (`asistencia_id`, `empleado_id`, `fecha`, `hora_entrada`, `hora_salida`, `estado`) VALUES
+(1, 1, '2026-07-15', '08:55:00', '18:00:00', 'Presente'),
+(2, 2, '2026-07-15', '09:15:00', '18:02:00', 'Retardo'),
+(3, 3, '2026-07-15', '08:45:00', '14:30:00', 'Justificado');
+
 -- --------------------------------------------------------
 
 --
@@ -47,6 +56,15 @@ CREATE TABLE `departamentos` (
   `nombre` varchar(100) NOT NULL,
   `descripcion` text DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `departamentos`
+--
+
+INSERT INTO `departamentos` (`departamento_id`, `nombre`, `descripcion`) VALUES
+(1, 'Tecnología y Desarrollo', 'Responsables del software, infraestructura y soporte técnico.'),
+(2, 'Recursos Humanos', 'Gestión de talento, nóminas y bienestar laboral.'),
+(3, 'Diseño y Creatividad', 'Desarrollo de interfaces, identidad visual y arte conceptual.');
 
 -- --------------------------------------------------------
 
@@ -66,6 +84,15 @@ CREATE TABLE `empleados` (
   `puesto_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Volcado de datos para la tabla `empleados`
+--
+
+INSERT INTO `empleados` (`empleado_id`, `nombre`, `apellido`, `email`, `telefono`, `fecha_contratacion`, `estatus`, `departamento_id`, `puesto_id`) VALUES
+(1, 'Carlos', 'Mendoza', 'carlos.mendoza@empresa.com', '555-0192', '2025-01-15', 'Activo', 1, 1),
+(2, 'Ana', 'Gómez', 'ana.gomez@empresa.com', '555-0143', '2024-06-01', 'Activo', 2, 2),
+(3, 'Sofía', 'Pérez', 'sofia.perez@empresa.com', '555-0177', '2025-03-10', 'Activo', 3, 3);
+
 -- --------------------------------------------------------
 
 --
@@ -84,6 +111,15 @@ CREATE TABLE `nomina` (
   `salario_neto` decimal(10,2) GENERATED ALWAYS AS (`salario_bruto` - `deducciones` + `bonos`) STORED
 ) ;
 
+--
+-- Volcado de datos para la tabla `nomina`
+--
+
+INSERT INTO `nomina` (`nomina_id`, `empleado_id`, `fecha_pago`, `periodo_inicio`, `periodo_fin`, `salario_bruto`, `deducciones`, `bonos`) VALUES
+(1, 1, '2026-06-30', '2026-06-16', '2026-06-30', 9000.00, 450.00, 500.00),
+(2, 2, '2026-06-30', '2026-06-16', '2026-06-30', 11000.00, 850.00, 0.00),
+(3, 3, '2026-06-30', '2026-06-16', '2026-06-30', 10000.00, 500.00, 1200.00);
+
 -- --------------------------------------------------------
 
 --
@@ -95,6 +131,15 @@ CREATE TABLE `puestos` (
   `titulo` varchar(100) NOT NULL,
   `salario_base` decimal(10,2) NOT NULL CHECK (`salario_base` >= 0)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `puestos`
+--
+
+INSERT INTO `puestos` (`puesto_id`, `titulo`, `salario_base`) VALUES
+(1, 'Desarrollador Junior', 18000.00),
+(2, 'Especialista de RRHH', 22000.00),
+(3, 'Diseñador de Interfaces', 20000.00);
 
 -- --------------------------------------------------------
 
@@ -110,6 +155,15 @@ CREATE TABLE `vacaciones` (
   `estado` enum('Pendiente','Aprobado','Rechazado') DEFAULT 'Pendiente',
   `dias_solicitados` int(11) GENERATED ALWAYS AS (to_days(`fecha_fin`) - to_days(`fecha_inicio`) + 1) STORED
 ) ;
+
+--
+-- Volcado de datos para la tabla `vacaciones`
+--
+
+INSERT INTO `vacaciones` (`vacacion_id`, `empleado_id`, `fecha_inicio`, `fecha_fin`, `estado`) VALUES
+(1, 1, '2026-08-01', '2026-08-05', 'Aprobado'),
+(2, 2, '2026-12-20', '2027-01-03', 'Pendiente'),
+(3, 3, '2026-05-10', '2026-05-12', 'Aprobado');
 
 --
 -- Índices para tablas volcadas
@@ -167,19 +221,19 @@ ALTER TABLE `vacaciones`
 -- AUTO_INCREMENT de la tabla `asistencia`
 --
 ALTER TABLE `asistencia`
-  MODIFY `asistencia_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `asistencia_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `departamentos`
 --
 ALTER TABLE `departamentos`
-  MODIFY `departamento_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `departamento_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `empleados`
 --
 ALTER TABLE `empleados`
-  MODIFY `empleado_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `empleado_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `nomina`
@@ -191,7 +245,7 @@ ALTER TABLE `nomina`
 -- AUTO_INCREMENT de la tabla `puestos`
 --
 ALTER TABLE `puestos`
-  MODIFY `puesto_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `puesto_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT de la tabla `vacaciones`
