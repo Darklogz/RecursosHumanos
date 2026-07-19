@@ -96,8 +96,8 @@ CREATE TABLE `usuarios` (
 --   admin    -> admin123
 --   cmendoza -> empleado123
 INSERT INTO `usuarios` (`usuario_id`, `nombre_usuario`, `password_hash`, `rol`, `empleado_id`, `activo`) VALUES
-(1, 'admin', 'REEMPLAZAR_CON_HASH_DE_admin123', 'Administrador', NULL, 1),
-(2, 'cmendoza', 'REEMPLAZAR_CON_HASH_DE_empleado123', 'Usuario', 1, 1);
+(1, 'admin', 'admin123', 'Administrador', NULL, 1),
+(2, 'empleado', 'empleado123', 'Usuario', 1, 1);
 
 -- --------------------------------------------------------
 -- Tabla `asistencia`

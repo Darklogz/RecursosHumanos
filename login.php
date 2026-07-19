@@ -41,7 +41,7 @@ if ((int)$usuario['activo'] !== 1) {
     exit;
 }
 
-if (!password_verify($contrasena, $usuario['password_hash'])) {
+if ($contrasena !== $usuario['password_hash']) {
     $respuesta['mensaje'] = 'Usuario o contraseña incorrectos.';
     echo json_encode($respuesta);
     exit;
