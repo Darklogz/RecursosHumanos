@@ -11,7 +11,7 @@
     <header class="navbar">
         <h2>Sistemas de Roles</h2>
         <nav class="nav-links">
-            <a href="index.html">Inicios</a>
+            <a href="index.html">Inicio</a>
             <a href="empleados.html">Empleados</a>
             <a href="asistencias.html" class="active">Asistencias</a>
             <a href="nominas_vacaciones.html">Nominas y Vacaciones</a>
@@ -39,8 +39,12 @@
                         <input type="date" value="2026-07-18" required>
                     </div>
                     <div class="form-group">
-                        <label>Hora REgistrada</label>
+                        <label>Hora de Entrada</label>
                         <input type="time" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Hora de Salida (opcional)</label>
+                        <input type="time">
                     </div>
                     <div class="form-group">
                         <label>Estado Inicial</label>
@@ -52,8 +56,7 @@
                         </select>
                     </div>
                     <div style="display: flex; gap: 0.5rem;">
-                        <button type="submit" class="btn btn-success">Registrar Entrada</button>
-                        <button type="button" class="btn btn-danger">Registrar Salida</button>
+                        <button type="submit" class="btn btn-success">Registrar Asistencia</button>
                     </div>
                 </form>
             </section>
@@ -113,5 +116,47 @@
             </div>
         </section>
     </main>
+
+    <script>
+    async function cargarAsistencias() {
+        const resp = await fetch('asistencia.php');
+        if (resp.status === 401) {
+            window.location.href = 'index.html';
+            return;
+        }
+        const json = await resp.json();
+        const tbody = document.querySelector('table tbody');
+        tbody.innerHTML = '';
+        json.datos.forEach(a => {
+            const claseBadge = 'badge-' + a.estado.toLowerCase();
+            tbody.innerHTML += `<tr>
+                <td>${a.asistencia_id}</td>
+                <td>${a.empleado}</td>
+                <td>${a.fecha}</td>
+                <td>${a.hora_entrada}</td>
+                <td>${a.hora_salida ?? ''}</td>
+                <td><span class="badge ${claseBadge}">${a.estado}</span></td>
+            </tr>`;
+        });
+    }
+
+    document.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const datos = new FormData();
+        datos.append('empleado_id', form.querySelector('select').value);
+        datos.append('fecha', form.querySelectorAll('input')[0].value);
+        datos.append('hora_entrada', form.querySelectorAll('input')[1].value);
+        datos.append('hora_salida', form.querySelectorAll('input')[2].value);
+        datos.append('estado', form.querySelectorAll('select')[1].value);
+
+        const resp = await fetch('asistencia.php', { method: 'POST', body: datos });
+        const json = await resp.json();
+        alert(json.mensaje);
+        if (json.exito) { form.reset(); cargarAsistencias(); }
+    });
+
+    cargarAsistencias();
+    </script>
 </body>
 </html>

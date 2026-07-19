@@ -161,5 +161,48 @@
             </div>
         </section>
     </main>
+    <script>
+    async function cargarVacaciones() {
+        const resp = await fetch('empleados.php');
+        if (resp.status === 401) {
+            window.location.href = 'index.html';
+            return;
+        }
+        const json = await resp.json();
+        const tbody = document.querySelector('table tbody');
+        tbody.innerHTML = '';
+        json.datos.forEach(emp => {
+            tbody.innerHTML += `<tr>
+                <td>${emp.empleado_id}</td>
+                <td>${emp.nombre} ${emp.apellido}</td>
+                <td>${emp.email}</td>
+                <td>${emp.telefono ?? ''}</td>
+                <td>${emp.fecha_contratacion}</td>
+                <td><span class="badge badge-presente">${emp.estatus}</span></td>
+            </tr>`;
+        });
+    }
+
+    document.querySelector('form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const datos = new FormData();
+        datos.append('nombre', form.querySelectorAll('input')[0].value);
+        datos.append('apellido', form.querySelectorAll('input')[1].value);
+        datos.append('email', form.querySelectorAll('input')[2].value);
+        datos.append('telefono', form.querySelectorAll('input')[3].value);
+        datos.append('fecha_contratacion', form.querySelectorAll('input')[4].value);
+        datos.append('estatus', form.querySelectorAll('select')[0].value);
+        datos.append('departamento_id', form.querySelectorAll('select')[1].value);
+        datos.append('puesto_id', form.querySelectorAll('select')[2].value);
+
+        const resp = await fetch('empleados.php', { method: 'POST', body: datos });
+        const json = await resp.json();
+        alert(json.mensaje);
+        if (json.exito) { form.reset(); cargarEmpleados(); }
+    });
+
+    cargarEmpleados();
+    </script>
 </body>
 </html>
