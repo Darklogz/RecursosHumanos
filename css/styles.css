@@ -129,3 +129,55 @@ tr:hover td { background-color: #f8fafc;}
 .badge-justificado { background-color: #e0f2fe; color: #0369a1; }
 .badge-pendiente { background-color: #ffedd5; color: #c2410c; }
 .badge-aprobado { background-color: #dcfce7; color: var(--success); }
+
+/* Espaciado entre links del navbar (antes se veian pegados) */
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+/* Boton de logout, visualmente distinto de los links de navegacion */
+.navbar .nav-links a.logout {
+    color: #fca5a5;
+    border: 1px solid #fca5a5;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+}
+.navbar .nav-links a.logout:hover {
+    background-color: #fca5a5;
+    color: #0f172a;
+}
+
+/* Badge que faltaba: usado en Vacaciones -> estado Rechazado */
+.badge-danger { background-color: #fee2e2; color: var(--danger); }
+
+/* Arregla <li> sueltos fuera de una <ul> (pasa en Politicas de Horarios) */
+main p > li {
+    list-style: none;
+    margin-bottom: 0.4rem;
+}
+
+/* Evita que columnas con texto largo (emails, etc.) rompan la tabla */
+td {
+    max-width: 220px;
+    overflow-wrap: break-word;
+}
+
+/* Mejora el formulario de login en index.html: que no se pegue arriba */
+#login-box .card {
+    margin-top: 2rem;
+}
+
+/* Responsive basico: navbar se acomoda en columna en pantallas chicas */
+@media (max-width: 640px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+    .navbar .nav-links {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+}
