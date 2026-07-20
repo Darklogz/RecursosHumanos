@@ -29,9 +29,7 @@
                     <div class="form-group">
                         <label>Empleado a Registrar</label>
                         <select required>
-                            <option value="1">Olga Gutierrez (ID: 1)</option>
-                            <option value="2">Leonardo Mondragon (ID: 2)</option>
-                            <option value="3">Pedro Cardona (ID: 3)</option>
+                            <!-- Se llena dinamicamente desde empleados.php -->
                         </select>
                     </div>
                     <div class="form-group">
@@ -63,12 +61,12 @@
 
             <section class="card">
                 <h3>Politicas de Horarios</h3>
-            <ul style="color: #475569; font-size: 0.95rem; line-height: 1.6; list-style: none;">
-                <li><strong>Entrada regular :</strong> 9:00 AM</li>
-                <li><strong>Tolerancia :</strong> 10 minutos (9:10 AM)</li>
-                <li><strong>Retardo :</strong> De 9:11 AM a 9:30 AM</li>
-                <li><strong>Falta :</strong> Despues de las 9:31 AM</li>
-            </ul>
+                <ul style="color: #475569; font-size: 0.95rem; line-height: 1.6; list-style: none;">
+                    <li><strong>Entrada regular :</strong> 9:00 AM</li>
+                    <li><strong>Tolerancia :</strong> 10 minutos (9:10 AM)</li>
+                    <li><strong>Retardo :</strong> De 9:11 AM a 9:30 AM</li>
+                    <li><strong>Falta :</strong> Despues de las 9:31 AM</li>
+                </ul>
             </section>
         </div>
 
@@ -87,30 +85,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>Olga Gutierrez</td>
-                            <td>2026-07-15</td>
-                            <td>08:55:00</td>
-                            <td>18:00:00</td>
-                            <td><span class="badge badge-presente">Presente</span></td>
-                        </tr>
-                        <tr>
-                            <td>2</td>
-                            <td>Leonardo Mondragon</td>
-                            <td>2026-07-15</td>
-                            <td>09:15:00</td>
-                            <td>18:02:00</td>
-                            <td><span class="badge badge-retardo">Retardo</span></td>
-                        </tr>
-                        <tr>
-                            <td>3</td>
-                            <td>Pedro Cardona</td>
-                            <td>2026-07-15</td>
-                            <td>08:45:00</td>
-                            <td>14:30:00</td>
-                            <td><span class="badge badge-justificado">Justificado</span></td>
-                        </tr>
+                        <!-- Se llena dinamicamente desde asistencia.php -->
                     </tbody>
                 </table>
             </div>
@@ -118,6 +93,23 @@
     </main>
 
     <script>
+    async function cargarSelectEmpleados() {
+        const resp = await fetch('empleados.php');
+        if (resp.status === 401) {
+            window.location.href = 'index.html';
+            return;
+        }
+        const json = await resp.json();
+        const select = document.querySelector('form select');
+        select.innerHTML = '';
+        json.datos.forEach(emp => {
+            const opcion = document.createElement('option');
+            opcion.value = emp.empleado_id;
+            opcion.textContent = `${emp.nombre} ${emp.apellido} (ID: ${emp.empleado_id})`;
+            select.appendChild(opcion);
+        });
+    }
+
     async function cargarAsistencias() {
         const resp = await fetch('asistencia.php');
         if (resp.status === 401) {
@@ -156,6 +148,7 @@
         if (json.exito) { form.reset(); cargarAsistencias(); }
     });
 
+    cargarSelectEmpleados();
     cargarAsistencias();
     </script>
 </body>
